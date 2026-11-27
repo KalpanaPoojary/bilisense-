@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BiliSense </title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- Chart.js for premium dynamic charts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  
+  <!-- Fullscreen Auth Screen -->
+  <div class="auth-overlay" id="auth-container">
+    <div class="auth-box">
+      <!-- Brand / Logo Header -->
+      <div class="auth-header">
+        <div class="brand-icon" style="background: white; padding: 2px;">
+          <img src="logo.png" alt="BiliSense Logo" style="width: 100%; height: 100%; object-fit: contain; border-radius: 8px;">
+        </div>
+        <div class="brand-title">
+          <h1>BiliSense </h1>
+          <span></span>
+        </div>
+      </div>
+      
+      <!-- Card Container for forms -->
+      <div class="auth-card-wrapper">
+        
+        <!-- LOGIN CARD -->
+        <div class="auth-card" id="login-card">
+          <h2>Welcome Back</h2>
+          <p class="auth-subtitle">Sign in to access your clinical dashboard</p>
+          
+          <form id="login-form" class="auth-form" onsubmit="event.preventDefault();">
+            <div class="input-group">
+              <label for="login-username">Username or Email</label>
+              <div class="input-wrapper">
+                <input type="text" id="login-username" placeholder="Enter username or email" required>
+              </div>
+            </div>
+            
+            <div class="input-group">
+              <label for="login-password">Password</label>
+              <div class="input-wrapper">
+                <input type="password" id="login-password" placeholder="Enter password" required>
+              </div>
+            </div>
+            
+            <div class="auth-options">
+              <label class="checkbox-container">
+                <input type="checkbox" id="login-remember" checked>
+                <span class="checkmark"></span>
+                Remember Me
+              </label>
+              <a href="#" class="forgot-link" id="forgot-password-btn">Forgot Password?</a>
+            </div>
+            
+            <button type="submit" class="btn btn-primary" id="btn-login-submit">
+              Sign In
+              <div class="spinner" id="login-spinner" style="display: none;"></div>
+            </button>
+            
+            <div class="auth-error-msg" id="login-error-msg" style="display: none;"></div>
+          </form>
+          
+          <div class="auth-switch">
+            Don't have an account? <a href="#" id="go-to-signup">Create one now</a>
+          </div>
+        </div>
+        
+        <!-- SIGNUP CARD -->
+        <div class="auth-card" id="signup-card" style="display: none;">
+          <h2>Create Account</h2>
+          <p class="auth-subtitle">Register to begin  jaundice analysis</p>
+          
+          <form id="signup-form" class="auth-form" onsubmit="event.preventDefault();">
+            <div class="input-group">
+              <label for="signup-name">Full Name</label>
+              <div class="input-wrapper">
+                <input type="text" id="signup-name" placeholder="Dr. John Doe" required>
+              </div>
+            </div>
+            
+            <div class="input-group">
+              <label for="signup-username">Username or Email</label>
+              <div class="input-wrapper">
+                <input type="text" id="signup-username" placeholder="john.doe@hospital.org" required>
+              </div>
+            </div>
+            
+            <div class="input-group">
+              <label for="signup-password">Password</label>
+              <div class="input-wrapper">
+                <input type="password" id="signup-password" placeholder="Min. 6 characters" required>
+              </div>
+            </div>
+            
+            <div class="input-group">
+              <label for="signup-confirm-password">Confirm Password</label>
+              <div class="input-wrapper">
+                <input type="password" id="signup-confirm-password" placeholder="Re-enter password" required>
+              </div>
+            </div>
+            
+            <button type="submit" class="btn btn-primary" id="btn-signup-submit">
+              Register Account
+              <div class="spinner" id="signup-spinner" style="display: none;"></div>
+            </button>
+            
+            <div class="auth-error-msg" id="signup-error-msg" style="display: none;"></div>
+            <div class="auth-success-msg" id="signup-success-msg" style="display: none;"></div>
+          </form>
+          
+          <div class="auth-switch">
+            Already have an account? <a href="#" id="go-to-login">Sign in</a>
+          </div>
+        </div>
+        
+        <!-- FORGOT PASSWORD CARD -->
+        <div class="auth-card" id="reset-card" style="display: none;">
+          <h2>Reset Password</h2>
+          <p class="auth-subtitle">Enter your registered details to reset your password</p>
+          
+          <form id="reset-form" class="auth-form" onsubmit="event.preventDefault();">
+            <div class="input-group">
+              <label for="reset-name">Full Name</label>
+              <div class="input-wrapper">
+                <input type="text" id="reset-name" placeholder="Dr. John Doe" required>
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label for="reset-username">Username or Email</label>
+              <div class="input-wrapper">
+                <input type="text" id="reset-username" placeholder="john.doe@hospital.org" required>
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label for="reset-new-password">New Password</label>
+              <div class="input-wrapper">
+                <input type="password" id="reset-new-password" placeholder="Min. 6 characters" required>
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label for="reset-confirm-password">Confirm New Password</label>
+              <div class="input-wrapper">
+                <input type="password" id="reset-confirm-password" placeholder="Re-enter new password" required>
+              </div>
+            </div>
+            
+            <button type="submit" class="btn btn-primary" id="btn-reset-submit">
+              Reset Password
+              <div class="spinner" id="reset-spinner" style="display: none;"></div>
+            </button>
+            
+            <div class="auth-error-msg" id="reset-error-msg" style="display: none;"></div>
+            <div class="auth-success-msg" id="reset-success-msg" style="display: none;"></div>
+          </form>
+          
+          <div class="auth-switch">
+            Remembered your password? <a href="#" id="go-to-login-from-reset">Sign in</a>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+  
+  <div class="app-container" id="app-container" style="display: none;">
+
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div>
+        <div class="brand">
+          <div class="brand-icon" style="background: white; padding: 2px;">
+            <img src="logo.png" alt="BiliSense Logo" style="width: 100%; height: 100%; object-fit: contain; border-radius: 8px;">
+          </div>
+          <div class="brand-title">
+            <h1>BiliSense</h1>
+            <span></span>
+          </div>
+        </div>
+        
+        <ul class="nav-menu">
+          <li class="nav-item active" data-target="diagnostic-view">
+            Diagnostic Tool
+          </li>
+        </ul>
+      </div>
+      
+      <div class="sidebar-footer">
+        <div class="user-profile-badge" id="user-profile-badge" style="display: none; align-items: center; gap: 0.75rem; margin-bottom: 1rem; padding: 0.5rem; background: rgba(255,255,255,0.05); border-radius: 8px; border: 1px solid var(--glass-border);">
+          <div class="user-avatar" style="width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, hsl(var(--accent-blue)), hsl(var(--accent-cyan))); display: flex; align-items: center; justify-content: center; font-weight: 700; color: #fff; font-size: 0.85rem;" id="user-avatar-initials">U</div>
+          <div class="user-details" style="flex-grow: 1; text-align: left; overflow: hidden;">
+            <p id="user-display-name" style="font-weight: 600; font-size: 0.85rem; color: #fff; margin: 0; white-space: nowrap; text-overflow: ellipsis;">User Name</p>
+            <p id="user-display-username" style="font-size: 0.7rem; color: hsl(var(--text-secondary)); margin: 0; white-space: nowrap; text-overflow: ellipsis;">@username</p>
+          </div>
+        </div>
+        <button class="btn btn-secondary" id="btn-logout" style="padding: 0.6rem 1rem; font-size: 0.85rem; display: none; align-items: center; justify-content: center; gap: 0.5rem; margin-bottom: 1rem; width: 100%; border-radius: 8px;">
+          <svg viewBox="0 0 24 24" style="width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2;"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+          Sign Out
+        </button>
+        <p>BiliSense  System </p>
+        <p>© 2026  Research</p>
+      </div>
+    </aside>
+    
+    <!-- Main Content Panel -->
+    <main class="main-content">
+      
+      <!-- Content Header -->
+      <header class="content-header">
+        <div class="header-title">
+          <h2 id="view-title">Multimodal Diagnostics</h2>
+          <p id="view-subtitle">Enter clinical parameters and upload neonate skin photography</p>
+        </div>
+      </header>
+      
+      <!-- SECTION 1: Diagnostic View -->
+      <section id="diagnostic-view" class="tab-view active-view">
+        <div class="diagnostic-input-container">
+          <!-- Column 1: Diagnostic Inputs -->
+          <div class="card">
+            <div class="card-title">
+              Diagnostic Input Fields
+            </div>
+            
+            <form id="diagnostic-form" class="form-grid" onsubmit="event.preventDefault();">
+              
+              <!-- Image Upload Box -->
+              <div class="input-group">
+                <label>Step 1: Neonatal Skin Photography</label>
+                <div class="upload-container" id="drop-zone">
+                  <input type="file" id="image-upload" accept="image/*" style="display: none;">
+                  
+                  <div class="upload-icon">
+                    <svg viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/></svg>
+                  </div>
+                  <div class="upload-text">
+                    <p>Drag & drop skin image, or <span style="color: hsl(var(--accent-blue)); text-decoration: underline;">browse files</span></p>
+                    <span>JPEG, PNG formats accepted</span>
+                  </div>
+                </div>
+                
+                <!-- Upload Preview Panel -->
+                <div class="upload-preview" id="image-preview-panel">
+                  <img id="image-preview" src="" alt="Neonate skin preview">
+                  <button type="button" class="remove-img-btn" id="remove-img" title="Remove image">×</button>
+                </div>
+              </div>
+              
+              <!-- Clinical Parameters Form fields -->
+              <div class="input-group">
+                <label for="gestational-age">Step 2: Gestational Age</label>
+                <div class="input-wrapper">
+                  <input type="number" id="gestational-age" min="20" max="55" step="0.5" placeholder="" required>
+                  <span class="input-unit">weeks</span>
+                </div>
+              </div>
+              
+              <div class="input-group">
+                <label for="birth-weight">Birth Weight</label>
+                <div class="input-wrapper">
+                  <input type="number" id="birth-weight" min="0.5" max="6.5" step="0.05" placeholder="" required>
+                  <span class="input-unit">kg</span>
+                </div>
+              </div>
+              
+              <div class="input-group">
+                <label for="postnatal-age">Post-Natal Age</label>
+                <div class="input-wrapper">
+                  <input type="number" id="postnatal-age" min="0" max="30" step="1" placeholder="" required>
+                  <span class="input-unit">days</span>
+                </div>
+              </div>
+              
+              <button type="submit" class="btn btn-primary" id="btn-diagnose">
+                <svg viewBox="0 0 24 24" style="width: 20px; height: 20px; fill: currentColor;"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 15 S 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.25z"/></svg>
+                Calculate Prediction Probability
+              </button>
+              
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: Diagnostic Results View (New Page) -->
+      <section id="results-view" class="tab-view">
+        <div class="results-page-container">
+          <!-- Diagnostic Results Card -->
+          <div class="card results-card" id="results-card" style="display: block;">
+            
+            <!-- Placeholder screen -->
+            <div class="results-placeholder" id="results-placeholder" style="display: none;">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-6h2v6zm0-8h-2V7h2v4z"/>
+              </svg>
+              <h3>Awaiting Diagnostic Inputs</h3>
+              <p style="margin-top: 0.5rem; text-align: center; max-width: 280px; font-size: 0.9rem;">Upload a photo and fill in clinical parameters to estimate jaundice risk index.</p>
+            </div>
+            
+            <!-- Result Output Panel -->
+            <div class="results-content" id="results-content">
+              <h3 style="font-size: 1.4rem; color: #fff; margin-bottom: 0.5rem;">Diagnostic Report</h3>
+              <p style="color: hsl(var(--text-secondary)); font-size: 0.9rem;">Model Fusion Output Prediction</p>
+              
+              <!-- Circular Progress Gauge -->
+              <div class="gauge-container">
+                <svg class="gauge-svg" viewBox="0 0 200 200">
+                  <defs>
+                    <linearGradient id="gradient-accent" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="hsl(var(--accent-blue))" />
+                      <stop offset="100%" stop-color="hsl(var(--accent-cyan))" />
+                    </linearGradient>
+                  </defs>
+                  <circle class="gauge-bg" cx="100" cy="100" r="90" />
+                  <circle class="gauge-fill" id="gauge-fill-ring" cx="100" cy="100" r="90" />
+                </svg>
+                <div class="gauge-value">
+                  <h3 id="result-probability">0%</h3>
+                  <span>Bili-Index</span>
+                </div>
+              </div>
+              
+              <!-- Outcome Alert Box -->
+              <div class="alert-box" id="result-alert">
+                <svg class="alert-icon" id="alert-icon-svg" viewBox="0 0 24 24">
+                  <path id="alert-icon-path" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v4z"/>
+                </svg>
+                <div class="alert-text">
+                  <h4 id="result-category">Normal</h4>
+                  <p id="result-recommendation">Bilirubin risk matches healthy reference range. Re-evaluate if symptoms progress.</p>
+                </div>
+              </div>
+              
+              <!-- Fusion parameters checklist -->
+              <div class="metric-details">
+                <div class="metric-item">
+                  <label>Clinical Risk Index</label>
+                  <span id="clinical-risk-score">0.00</span>
+                </div>
+                <div class="metric-item">
+                  <label>Spectral Yellowness</label>
+                  <span id="image-yellowness-score">0.00</span>
+                </div>
+              </div>
+              
+              <div style="margin-top: 1.5rem; text-align: left; padding: 1rem; background-color: rgba(0, 0, 0, 0.1); border-radius: 12px; border: 1px solid var(--glass-border);">
+                <p style="font-size: 0.75rem; color: hsl(var(--text-muted)); line-height: 1.4;">
+                  
+              </div>
+              
+              <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                <button class="btn btn-secondary" id="btn-reset" style="flex: 1;">
+                  Back to Diagnostics
+                </button>
+                <button class="btn btn-primary" id="btn-print" onclick="window.print();" style="flex: 1; background: linear-gradient(135deg, hsl(var(--accent-blue)), hsl(var(--accent-cyan)));">
+                  Print Report
+                </button>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+      </section>
+      
+
+      
+    </main>
+    
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
